@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Daily Dashboard — Azmer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Azmer's daily dashboard — tasks, career tracking, Malaysia tech & economy news, AI news, Cyberjaya DBA jobs, weather and Effie's school day, in one place.">
+<meta name="description" content="Daily dashboard — tasks, career tracking, tech news, jobs, weather and school day.">
 <meta name="color-scheme" content="dark light">
 <!-- Single tag, driven by JS so an explicit theme override repaints the mobile browser chrome too. -->
 <meta name="theme-color" id="theme-color-meta" content="#06070b">
@@ -48,7 +48,7 @@
     --accent-dim: rgba(78, 227, 234, 0.14);
     --career-purple: #8b84ff;
     --personal-green: #46e3a8;
-    --effie-pink: #ff6fae;
+    --family-pink: #ff6fae;
     --clarity-indigo: #7b8cff;
     --hob-amber: #ffb457;
     --dell-blue: #4ea8ff;
@@ -80,7 +80,7 @@
       --accent-dim: rgba(10, 159, 174, 0.13);
       --career-purple: #6355ef;
       --personal-green: #0f9c6e;
-      --effie-pink: #dc3f7c;
+      --family-pink: #dc3f7c;
       --clarity-indigo: #4f61ee;
       --hob-amber: #b8730c;
       --dell-blue: #1a79d1;
@@ -104,7 +104,7 @@
     --accent-dim: rgba(10, 159, 174, 0.13);
     --career-purple: #6355ef;
     --personal-green: #0f9c6e;
-    --effie-pink: #dc3f7c;
+    --family-pink: #dc3f7c;
     --clarity-indigo: #4f61ee;
     --hob-amber: #b8730c;
     --dell-blue: #1a79d1;
@@ -127,7 +127,7 @@
     --accent-dim: rgba(78, 227, 234, 0.14);
     --career-purple: #8b84ff;
     --personal-green: #46e3a8;
-    --effie-pink: #ff6fae;
+    --family-pink: #ff6fae;
     --clarity-indigo: #7b8cff;
     --hob-amber: #ffb457;
     --dell-blue: #4ea8ff;
@@ -137,7 +137,7 @@
 
   * { box-sizing: border-box; }
   /* display:flex/grid on a component beats the UA's [hidden] rule, so JS toggling
-     `hidden` (weather strip, Effie's now/next banner) would otherwise show an empty box. */
+     `hidden` (weather strip, Family's now/next banner) would otherwise show an empty box. */
   [hidden] { display: none !important; }
 
   html { scrollbar-width: thin; scrollbar-color: var(--card-border) transparent; }
@@ -315,7 +315,7 @@
   .dot.career { color: var(--career-purple); }
   .dot.personal { color: var(--personal-green); }
   .dot.clarity { color: var(--clarity-indigo); }
-  .dot.effie { color: var(--effie-pink); }
+  .dot.family { color: var(--family-pink); }
   /* Calendar reuses --dell-blue: defined as a token from the pre-redesign card set
      but never assigned to a segment since, so it is free for the new one. */
   .dot.calendar { color: var(--dell-blue); }
@@ -323,7 +323,7 @@
      rather than blinking in unison. */
   .dot.career::after { animation-delay: -0.9s; }
   .dot.personal::after { animation-delay: -1.8s; }
-  .dot.effie::after { animation-delay: -2.7s; }
+  .dot.family::after { animation-delay: -2.7s; }
   .dot.calendar::after { animation-delay: -0.45s; }
 
   /* Tuned against both themes: a halo over near-white reads far weaker than the same
@@ -599,13 +599,13 @@
     margin-bottom: 18px;
   }
 
-  /* ── Effie's Day ───────────────────────────────────────────────── */
+  /* ── Family's Day ───────────────────────────────────────────────── */
   /* "Right now / next up" banner — recomputed every 30s so it stays true through the day */
   .now-next {
     display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-    background: color-mix(in srgb, var(--effie-pink) 7%, var(--surface));
+    background: color-mix(in srgb, var(--family-pink) 7%, var(--surface));
     border: 1px solid var(--hairline);
-    border-left: 2px solid var(--effie-pink);
+    border-left: 2px solid var(--family-pink);
     border-radius: var(--radius-sm);
     padding: 9px 12px; margin-bottom: 12px;
   }
@@ -624,42 +624,42 @@
   .now-next.off { border-left-color: var(--hairline); background: var(--surface); }
 
   /* Vertical auto-scroll ticker for the timetable */
-  .effie-ticker { height: 140px; }
-  .effie-row {
+  .family-ticker { height: 140px; }
+  .family-row {
     display: flex; gap: 12px; align-items: baseline; padding: 6px 13px;
     font-size: 12px; border-bottom: 1px solid var(--hairline);
   }
-  .effie-row .t-time {
+  .family-row .t-time {
     flex: none; width: 88px; color: var(--faint);
     font-family: var(--font-mono); font-size: 10px; font-variant-numeric: tabular-nums;
   }
-  .effie-row .t-act { color: var(--text); }
-  .effie-row.break .t-act, .effie-row.break .t-time { color: var(--faint); }
-  .effie-row.now {
-    background: color-mix(in srgb, var(--effie-pink) 13%, transparent);
-    box-shadow: inset 2px 0 0 var(--effie-pink);
+  .family-row .t-act { color: var(--text); }
+  .family-row.break .t-act, .family-row.break .t-time { color: var(--faint); }
+  .family-row.now {
+    background: color-mix(in srgb, var(--family-pink) 13%, transparent);
+    box-shadow: inset 2px 0 0 var(--family-pink);
   }
-  .effie-row.now .t-act { font-weight: 600; }
+  .family-row.now .t-act { font-weight: 600; }
   /* The track holds today's rows twice; the shared ticker-scroll keyframe
      translates -50% so the second copy loops seamlessly. */
-  .effie-ticker .ticker-track { animation: ticker-scroll 14s linear infinite; }
+  .family-ticker .ticker-track { animation: ticker-scroll 14s linear infinite; }
 
   /* Day tabs */
-  .effie-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-  .effie-tabs button {
+  .family-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .family-tabs button {
     flex: 1; padding: 7px 0;
     border: 1px solid var(--hairline); background: transparent; color: var(--faint);
     border-radius: var(--radius-sm); cursor: pointer;
     font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
     transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .effie-tabs button:hover { color: var(--text); border-color: var(--card-border); }
-  .effie-tabs button.active {
-    background: color-mix(in srgb, var(--effie-pink) 12%, transparent);
-    color: var(--effie-pink);
-    border-color: color-mix(in srgb, var(--effie-pink) 55%, transparent);
+  .family-tabs button:hover { color: var(--text); border-color: var(--card-border); }
+  .family-tabs button.active {
+    background: color-mix(in srgb, var(--family-pink) 12%, transparent);
+    color: var(--family-pink);
+    border-color: color-mix(in srgb, var(--family-pink) 55%, transparent);
   }
-  .effie-tabs button:focus-visible { outline: none; box-shadow: var(--glow); }
+  .family-tabs button:focus-visible { outline: none; box-shadow: var(--glow); }
 
   /* Weekly School Menu — same bottom-to-top ticker as the timetable above it.
      Rows are multi-line, so it is paced slower than the row-count default. */
@@ -679,8 +679,8 @@
   .menu-row .dish { display: block; }
   .menu-row.snack .m-dishes { color: var(--muted); }
   /* Today's menu picks up the same pink as the timetable's live row. */
-  .menu-ticker.today { border-color: color-mix(in srgb, var(--effie-pink) 38%, transparent); }
-  .menu-ticker.today .menu-row .m-cat { color: var(--effie-pink); }
+  .menu-ticker.today { border-color: color-mix(in srgb, var(--family-pink) 38%, transparent); }
+  .menu-ticker.today .menu-row .m-cat { color: var(--family-pink); }
 
   /* ── Footer ────────────────────────────────────────────────────── */
   footer {
@@ -697,7 +697,7 @@
     .ticker { overflow-y: auto; }
     .ticker::before, .ticker::after { display: none; }
     #day-progress { transition: none; }
-    .effie-tabs button, .icon-btn, .data-btn, textarea, #auth-gate input { transition: none; }
+    .family-tabs button, .icon-btn, .data-btn, textarea, #auth-gate input { transition: none; }
     /* Drop the pulse; the dots keep their static box-shadow glow. */
     .dot::after, .stale-dot::after { display: none; }
   }
@@ -897,27 +897,28 @@
 
   </div>
 
-  <!-- Effie's Day -->
-  <div class="card" id="card-effie">
-    <h2><span class="dot effie"></span>Effie's Day</h2>
-    <div class="sub">Year 2 weekly class timetable</div>
+  <!-- Family's Day -->
+  <div class="card" id="card-family">
+    <h2><span class="dot family"></span><span id="family-title">School Day</span></h2>
+    <div class="sub" id="family-subtitle">Weekly class timetable</div>
+    <div class="sub" id="family-status" role="status" aria-live="polite"></div>
 
-    <div class="now-next" id="effie-now-next" hidden>
+    <div class="now-next" id="family-now-next" hidden>
       <span class="nn-label">Now</span>
       <span class="nn-main" id="nn-main"></span>
       <span class="nn-time" id="nn-time"></span>
       <span class="nn-next" id="nn-next"></span>
     </div>
 
-    <div class="effie-tabs" id="effie-tabs"></div>
+    <div class="family-tabs" id="family-tabs"></div>
 
-    <div class="ticker effie-ticker">
-      <div class="ticker-track" id="effie-ticker-track"></div>
+    <div class="ticker family-ticker">
+      <div class="ticker-track" id="family-ticker-track"></div>
     </div>
 
     <div class="sub menu-sub">Weekly School Menu</div>
     <div class="ticker menu-ticker">
-      <div class="ticker-track" id="effie-menu"></div>
+      <div class="ticker-track" id="family-menu"></div>
     </div>
   </div>
 
@@ -1731,7 +1732,7 @@
       'card-calendar': { span: 4, h: 460 },
       'card-career':   { span: 4, h: 600 },
       'card-personal': { span: 4, h: 600 },
-      'card-effie':    { span: 4, h: 600 }
+      'card-family':    { span: 4, h: 600 }
     };
     const DEFAULT_ORDER = Object.keys(DEFAULTS);
     const grid = document.getElementById('dashboard-content');
@@ -1758,7 +1759,18 @@
     function read() {
       try {
         const st = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (st && st.v === 1 && Array.isArray(st.order)) return st;
+        if (st && st.v === 1 && Array.isArray(st.order)) {
+          const known = new Set(cards().map(card => card.id));
+          const stale = [...new Set(st.order.filter(id => !known.has(id)))];
+          if (known.has('card-family') && !st.order.includes('card-family') && stale.length === 1) {
+            st.order = st.order.map(id => id === stale[0] ? 'card-family' : id);
+            if (st.sizes?.[stale[0]]) {
+              st.sizes['card-family'] = st.sizes[stale[0]];
+              delete st.sizes[stale[0]];
+            }
+          }
+          return st;
+        }
       } catch (e) { /* corrupt or unavailable — fall back to defaults */ }
       return null;
     }
@@ -1965,6 +1977,8 @@
 
   async function onSignedIn(user) {
     currentUser = user;
+    clearFamilySchoolDay();
+    setTimeout(() => { if (currentUser?.id === user.id) loadFamilySchoolDay(user.id); }, 0);
     authGateEl.style.display = 'none';
     dashboardEl.style.display = 'grid';
     authStatusEl.textContent = `Signed in as ${user.email}`;
@@ -1982,6 +1996,7 @@
 
   function onSignedOut() {
     currentUser = null;
+    clearFamilySchoolDay();
     unsubscribeRealtime();
     authGateEl.style.display = 'block';
     dashboardEl.style.display = 'none';
@@ -2014,78 +2029,27 @@
 
   signoutBtn.addEventListener('click', async () => { await sb.auth.signOut(); });
 
-  sb.auth.onAuthStateChange((event, session) => {
-    if (session && session.user) {
-      if (!currentUser || currentUser.id !== session.user.id) {
-        onSignedIn(session.user);
-      } else {
-        currentUser = session.user;
-      }
-    } else if (currentUser) {
-      onSignedOut();
-    } else {
-      onSignedOut();
-    }
-  });
 
-  // ---- Effie's Day: today's timetable as a seamless vertical auto-scroll ticker ----
-  const EFFIE_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-  const EFFIE_TIMETABLE = {
-    Monday: [
-      ['08:10–08:20', 'Registration'], ['08:20–09:10', 'Assembly'],
-      ['09:10–09:35', 'Phonics'], ['09:35–10:25', 'Maths'],
-      ['10:25–10:50', 'Snack / Break'], ['10:50–11:40', 'PE'],
-      ['11:40–12:30', 'Mandarin'], ['12:30–13:20', 'Lunch / Break'],
-      ['13:20–14:10', 'Spelling'], ['14:10–15:00', 'Library'],
-      ['15:00–15:25', 'IC']
-    ],
-    Tuesday: [
-      ['08:10–08:20', 'Registration'], ['08:20–09:35', 'Phonics'],
-      ['09:35–10:25', 'Maths'], ['10:25–10:50', 'Snack / Break'],
-      ['10:50–11:40', 'English'], ['11:40–12:30', 'DT'],
-      ['12:30–13:20', 'Lunch / Break'], ['13:20–14:10', 'Spanish'],
-      ['14:10–15:00', 'Science'], ['15:00–15:25', 'IC']
-    ],
-    Wednesday: [
-      ['08:10–08:20', 'Registration'], ['08:20–09:10', 'Reading'],
-      ['09:10–09:35', 'Phonics'], ['09:35–10:25', 'Music'],
-      ['10:25–10:50', 'Snack / Break'], ['10:50–11:40', 'English'],
-      ['11:40–12:30', 'Maths'], ['12:30–13:20', 'Lunch / Break'],
-      ['13:20–14:10', 'Computing'], ['14:10–15:00', 'IC'],
-      ['15:00–15:25', 'Guided Reading']
-    ],
-    Thursday: [
-      ['08:10–08:20', 'Registration'], ['08:20–09:35', 'Phonics'],
-      ['09:35–10:25', 'PE'], ['10:25–10:50', 'Snack / Break'],
-      ['10:50–11:40', 'Maths'], ['11:40–12:30', 'PSHE + Year 2 Singing'],
-      ['12:30–13:20', 'Lunch / Break'], ['13:20–14:10', 'Mandarin'],
-      ['14:10–15:00', 'English'], ['15:00–15:25', 'PSHE']
-    ],
-    Friday: [
-      ['08:10–08:20', 'Registration'], ['08:20–09:35', 'Assembly'],
-      ['09:35–10:00', 'Phonics'], ['10:00–10:25', 'Mini Maths'],
-      ['10:25–10:50', 'Snack / Break'], ['10:50–11:40', 'English'],
-      ['11:40–12:30', 'Bahasa'], ['12:30–13:20', 'Lunch / Break'],
-      ['13:20–14:10', 'Science'], ['14:10–15:00', 'Art'],
-      ['15:00–15:25', 'Golden Time']
-    ]
-  };
-  const effieTabsEl = document.getElementById('effie-tabs');
-  const effieTrack = document.getElementById('effie-ticker-track');
 
-  function effieNowMins() {
+  // ---- Family's Day: today's timetable as a seamless vertical auto-scroll ticker ----
+  const FAMILY_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  let FAMILY_TIMETABLE = null;
+  const familyTabsEl = document.getElementById('family-tabs');
+  const familyTrack = document.getElementById('family-ticker-track');
+
+  function familyNowMins() {
     const n = new Date();
     return n.getHours() * 60 + n.getMinutes();
   }
-  function effieInSlot(slot) {
+  function familyInSlot(slot) {
     const [a, b] = slot.split('–');
     const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
-    return effieNowMins() >= toMin(a) && effieNowMins() <= toMin(b);
+    return familyNowMins() >= toMin(a) && familyNowMins() <= toMin(b);
   }
-  function buildEffieRows(day, highlightNow) {
-    return EFFIE_TIMETABLE[day].map(([time, act]) => {
-      const cls = 'effie-row' +
-        (/break/i.test(act) ? ' break' : (highlightNow && effieInSlot(time) ? ' now' : ''));
+  function buildFamilyRows(day, highlightNow) {
+    return FAMILY_TIMETABLE[day].map(([time, act]) => {
+      const cls = 'family-row' +
+        (/break/i.test(act) ? ' break' : (highlightNow && familyInSlot(time) ? ' now' : ''));
       return '<div class="' + cls + '">' +
         '<span class="t-time">' + esc(time) + '</span>' +
         '<span class="t-act">' + esc(act) + '</span>' +
@@ -2093,32 +2057,33 @@
     }).join('');
   }
   // Opens to today (Mon=0..Fri=4); weekend shows Friday as a fallback display day.
-  // effieTodayIdx is the REAL current weekday only, so weekends never highlight a day as "today".
-  const effieRawDay = (new Date().getDay() + 6) % 7; // Mon=0 .. Sun=6
-  let effieIdx = Math.min(effieRawDay, 4);
-  const effieTodayIdx = effieRawDay < 5 ? effieRawDay : -1;
+  // familyTodayIdx is the REAL current weekday only, so weekends never highlight a day as "today".
+  const familyRawDay = (new Date().getDay() + 6) % 7; // Mon=0 .. Sun=6
+  let familyIdx = Math.min(familyRawDay, 4);
+  const familyTodayIdx = familyRawDay < 5 ? familyRawDay : -1;
 
-  function renderEffie() {
-    const day = EFFIE_DAYS[effieIdx];
-    const highlight = effieIdx === effieTodayIdx;
-    fitTicker(effieTrack, buildEffieRows(day, highlight));
-    [...effieTabsEl.children].forEach((t, i) => t.classList.toggle('active', i === effieIdx));
-    renderEffieMenu(); // menu follows the active day tab
+  function renderFamily() {
+    if (!FAMILY_TIMETABLE || !FAMILY_MENU) return;
+    const day = FAMILY_DAYS[familyIdx];
+    const highlight = familyIdx === familyTodayIdx;
+    fitTicker(familyTrack, buildFamilyRows(day, highlight));
+    [...familyTabsEl.children].forEach((t, i) => t.classList.toggle('active', i === familyIdx));
+    renderFamilyMenu(); // menu follows the active day tab
     scheduleRelayout();
   }
 
-  // ---- Effie: "right now / next up" ----
+  // ---- Family: "right now / next up" ----
   // The .now highlight used to be computed once at page load and then stayed on whichever
   // lesson happened to be running when the tab was opened. Both this banner and the row
   // highlight are refreshed on a 30s tick; the highlight is toggled in place so the
   // scroll animation never restarts.
   const toMin = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-  const nnEl = document.getElementById('effie-now-next');
+  const nnEl = document.getElementById('family-now-next');
 
-  function renderEffieNowNext() {
-    if (effieTodayIdx < 0) { nnEl.hidden = true; return; } // weekend: nothing is "now"
-    const slots = EFFIE_TIMETABLE[EFFIE_DAYS[effieTodayIdx]];
-    const now = effieNowMins();
+  function renderFamilyNowNext() {
+    if (!FAMILY_TIMETABLE || familyTodayIdx < 0) { nnEl.hidden = true; return; } // weekend: nothing is "now"
+    const slots = FAMILY_TIMETABLE[FAMILY_DAYS[familyTodayIdx]];
+    const now = familyNowMins();
     let cur = null, next = null;
     slots.forEach(([time, act]) => {
       const [a, b] = time.split('\u2013');
@@ -2136,92 +2101,128 @@
       : '';
   }
 
-  function refreshEffieNowClass() {
-    if (effieIdx !== effieTodayIdx) return;
-    [...effieTrack.children].forEach(row => {
+  function refreshFamilyNowClass() {
+    if (!FAMILY_TIMETABLE || familyIdx !== familyTodayIdx) return;
+    [...familyTrack.children].forEach(row => {
       if (row.classList.contains('break')) return;
       const t = row.querySelector('.t-time');
-      if (t) row.classList.toggle('now', effieInSlot(t.textContent));
+      if (t) row.classList.toggle('now', familyInSlot(t.textContent));
     });
   }
-  EFFIE_DAYS.forEach((d, i) => {
+  FAMILY_DAYS.forEach((d, i) => {
     const b = document.createElement('button');
     b.textContent = d.slice(0, 3); // Mon / Tue / ...
     b.setAttribute('aria-label', d);
-    b.addEventListener('click', () => { effieIdx = i; renderEffie(); });
-    effieTabsEl.appendChild(b);
+    b.addEventListener('click', () => { familyIdx = i; renderFamily(); });
+    familyTabsEl.appendChild(b);
   });
 
-  // ---- Effie's Day: Weekly School Menu (reuses the same day tabs / today highlight) ----
-  const EFFIE_MENU = {
-    snack: {
-      label: 'Morning Snack',
-      days: { Monday: ['Banana'], Tuesday: ['Mini Doughnut'], Wednesday: ['Mini Doughnut'], Thursday: ['Apple Red'], Friday: ['Slice Cake'] }
-    },
-    vegetarian: {
-      label: 'Vegetarian',
-      days: {
-        Monday: ['White Rice', 'Beef Bimbimbap', 'Mashed Potato', 'Sauteed Vegetables'],
-        Tuesday: ['Vegetarian Fried Rice', 'Saute Stir Carrot', 'VG Mutton', 'Grill Pumpkin'],
-        Wednesday: ['Fried Mee Kong Poh', 'Fried Chicken Katsu', 'Sew Pak Choy Garlic', 'Fried Mushroom Tempura'],
-        Thursday: ['White Rice', 'Chicken Kong Poh', 'Sauteed Vegetables', 'Jap Bean Curd'],
-        Friday: ['Saute Vege Spaghetti', 'Braised Choy Yam Tom', 'Vegetarian Chicken', 'Mashed Potato']
-      }
-    },
-    western: {
-      label: 'Western Dishes',
-      days: {
-        Monday: ['Fettuccini Napolitane Sauce', 'Parsley Potato', 'VG Chicken', 'Saute Vegetable'],
-        Tuesday: ['Pilaf Rice', 'Fried Chicken Berempah', 'Dhal Curry', 'Fried Mixed Vegetable'],
-        Wednesday: ['White Rice', 'Beef Bimbimbap', 'Mashed Potato', 'Sauteed Vegetables'],
-        Thursday: ['Roast Beef With Rosemary Sauce', 'Baked Pumpkin Basil', 'Grill Mediterranean VG', 'Fettuccine Napolitane'],
-        Friday: ['Ghee Rice', 'Chicken Rendang', 'Acar Jelatah', 'Braised Fried Sew Pak Choy with Oyster Sauce']
-      }
-    },
-    asian: {
-      label: 'Asian Dishes',
-      days: {
-        Monday: ['Fried Mee Kong Poh', 'Fried Chicken Katsu', 'Sew Pak Choy Garlic', 'Fried Mushroom Tempura'],
-        Tuesday: ['Baked Macaroni', 'Breaded Fish Tartar Sauce', 'Grill Pumpkin', 'Grill Egg Plant Capsicum'],
-        Wednesday: ['Fettuccini Napolitane Sauce', 'Parsley Potato', 'VG Chicken', 'Saute Vegetable'],
-        Thursday: ['Fettuccini Napolitane Sauce', 'Saute Parsley Potato', 'VG Prawn', 'Grill Med Veg'],
-        Friday: ['Beef Bulgogi Korean', 'Mash Potato', 'Breaded Choytam Garlic', 'Saute VG Spaghetti']
-      }
-    },
-    dessert: {
-      label: 'Dessert',
-      days: {
-        Monday: ['Pineapple, Watermelon & Custard Pudding'],
-        Tuesday: ['Pear, Rockmelon & Agar Pelangi'],
-        Wednesday: ['Pineapple, Watermelon & Custard Pudding'],
-        Thursday: ['Pear, Watermelon & Pandan Cake'],
-        Friday: ['Apple Red, HoneyDew & Mango Pudding']
-      }
-    }
-  };
-  const effieMenuEl = document.getElementById('effie-menu');
-  const effieMenuCats = ['snack', 'vegetarian', 'western', 'asian', 'dessert'];
+  // ---- Family's Day: Weekly School Menu (reuses the same day tabs / today highlight) ----
+  let FAMILY_MENU = null;
+  const familyMenuEl = document.getElementById('family-menu');
+  const familyMenuCats = ['snack', 'vegetarian', 'western', 'asian', 'dessert'];
 
-  function renderEffieMenu() {
+  function renderFamilyMenu() {
+    if (!FAMILY_MENU) return;
     // Follows the active day tab: shows only that day's menu.
-    const day = EFFIE_DAYS[effieIdx];
-    const isToday = effieIdx === effieTodayIdx;
-    const html = effieMenuCats.map(cat => {
-      const dishes = EFFIE_MENU[cat].days[day]
+    const day = FAMILY_DAYS[familyIdx];
+    const isToday = familyIdx === familyTodayIdx;
+    const html = familyMenuCats.map(cat => {
+      const dishes = FAMILY_MENU[cat].days[day]
         .map(x => '<span class="dish">' + esc(x) + '</span>').join('');
       return '<div class="menu-row' + (cat === 'snack' ? ' snack' : '') + '">' +
-               '<span class="m-cat">' + esc(EFFIE_MENU[cat].label) + '</span>' +
+               '<span class="m-cat">' + esc(FAMILY_MENU[cat].label) + '</span>' +
                '<span class="m-dishes">' + dishes + '</span>' +
              '</div>';
     }).join('');
-    effieMenuEl.parentElement.classList.toggle('today', isToday);
-    fitTicker(effieMenuEl, html);
+    familyMenuEl.parentElement.classList.toggle('today', isToday);
+    fitTicker(familyMenuEl, html);
   }
 
-  // Initial render — after all Effie consts/functions are defined (avoids TDZ).
-  renderEffie();
-  renderEffieNowNext();
-  setInterval(() => { renderEffieNowNext(); refreshEffieNowClass(); }, 30000);
+  // Private school data is loaded only for the signed-in owner under database RLS.
+  let familyLoadVersion = 0;
+  const familyTitleEl = document.getElementById('family-title');
+  const familySubtitleEl = document.getElementById('family-subtitle');
+  const familyStatusEl = document.getElementById('family-status');
+
+  function clearFamilySchoolDay() {
+    familyLoadVersion++;
+    FAMILY_TIMETABLE = null;
+    FAMILY_MENU = null;
+    familyTitleEl.textContent = 'School Day';
+    familySubtitleEl.textContent = 'Weekly class timetable';
+    familyStatusEl.textContent = '';
+    nnEl.hidden = true;
+    nnEl.classList.remove('off');
+    ['nn-main', 'nn-time', 'nn-next'].forEach(id => {
+      document.getElementById(id).textContent = '';
+    });
+    for (const track of [familyTrack, familyMenuEl]) {
+      tickerState.delete(track);
+      track.replaceChildren();
+    }
+    familyMenuEl.parentElement.classList.remove('today');
+    [...familyTabsEl.children].forEach(tab => { tab.disabled = true; tab.classList.remove('active'); });
+  }
+
+  function validFamilySchoolDay(payload) {
+    return payload && typeof payload.title === 'string' && typeof payload.subtitle === 'string' &&
+      FAMILY_DAYS.every(day => Array.isArray(payload.timetable?.[day]) &&
+        payload.timetable[day].length > 0 && payload.timetable[day].every(slot =>
+          Array.isArray(slot) && slot.length === 2 && typeof slot[0] === 'string' &&
+          /^\d{2}:\d{2}–\d{2}:\d{2}$/.test(slot[0]) && typeof slot[1] === 'string')) &&
+      familyMenuCats.every(cat => typeof payload.menu?.[cat]?.label === 'string' &&
+        FAMILY_DAYS.every(day => Array.isArray(payload.menu[cat].days?.[day]) &&
+          payload.menu[cat].days[day].every(dish => typeof dish === 'string')));
+  }
+
+  async function loadFamilySchoolDay(userId) {
+    if (!currentUser || currentUser.id !== userId) return;
+    clearFamilySchoolDay();
+    const version = familyLoadVersion;
+    familyStatusEl.textContent = 'Loading school day…';
+    try {
+      const { data, error } = await sb.from('family_school_day').select('payload')
+        .eq('user_id', userId).maybeSingle();
+      // Ignore requests that resolved after logout or a switch to another account.
+      if (version !== familyLoadVersion || currentUser?.id !== userId) return;
+      if (error || !validFamilySchoolDay(data?.payload)) {
+        familyStatusEl.textContent = 'School day unavailable.';
+        return;
+      }
+      const payload = data.payload;
+      FAMILY_TIMETABLE = payload.timetable;
+      FAMILY_MENU = payload.menu;
+      familyTitleEl.textContent = payload.title;
+      familySubtitleEl.textContent = payload.subtitle;
+      familyStatusEl.textContent = '';
+      [...familyTabsEl.children].forEach(tab => { tab.disabled = false; });
+      renderFamily();
+      renderFamilyNowNext();
+    } catch {
+      if (version === familyLoadVersion && currentUser?.id === userId) {
+        clearFamilySchoolDay();
+        familyStatusEl.textContent = 'School day unavailable.';
+      }
+    }
+  }
+
+  clearFamilySchoolDay();
+  setInterval(() => { renderFamilyNowNext(); refreshFamilyNowClass(); }, 30000);
+
+  sb.auth.onAuthStateChange((event, session) => {
+    if (session && session.user) {
+      if (!currentUser || currentUser.id !== session.user.id) {
+        onSignedIn(session.user);
+      } else {
+        currentUser = session.user;
+      }
+    } else if (currentUser) {
+      onSignedOut();
+    } else {
+      onSignedOut();
+    }
+  });
 
   // ---- Minimal monochrome weather strip (MET Norway, no API key) ----
   // Cyberjaya coordinates. MET returns UTC timestamps; we convert to
